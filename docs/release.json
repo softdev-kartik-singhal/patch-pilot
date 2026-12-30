@@ -1,0 +1,2379 @@
+{
+  "source": "b75e1ea676cd3ce76415422e0141f94aa7f9b59d",
+  "machine": {
+    "system": "Darwin",
+    "release": "27.2.0",
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:48:16 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8112",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "python": "3.12.7",
+  "encoder": "log-tf-v1",
+  "encoder_fallback": "FileNotFoundError",
+  "sklearn": false,
+  "encoder_load_ns": 20500,
+  "cold_import_ns": 49956583,
+  "training": {
+    "candidates": {
+      "marshmallow-code__marshmallow-1164": 14,
+      "marshmallow-code__marshmallow-1229": 12,
+      "marshmallow-code__marshmallow-1252": 14,
+      "marshmallow-code__marshmallow-1343": 15
+    },
+    "positive": 5,
+    "weights": [
+      -1.7471325493101795,
+      1.3135882401998422,
+      0.868981742251484,
+      0.5093543115329104,
+      0.0516043066381553
+    ],
+    "centers": [
+      0.546060606060606,
+      0.10909090909090909,
+      22.337404527272728,
+      0.24284418
+    ],
+    "scales": [
+      0.2324434032637726,
+      0.3117532399905863,
+      16.630517150418196,
+      0.0768894527287619
+    ]
+  },
+  "training_ns": 1078903292,
+  "peak_rss_bytes": 46891008,
+  "elapsed_ns": 6263720542,
+  "failures": [],
+  "validation": {
+    "all": {
+      "original": {
+        "n": 2,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 931208,
+          "p95_ns": 1498291
+        },
+        "vector": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 2094916,
+          "p95_ns": 4092000
+        },
+        "fusion": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 3043999,
+          "p95_ns": 5612125
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "rr@5": 0.75,
+          "p50_ns": 5005916,
+          "p95_ns": 9357875
+        }
+      },
+      "no_paths": {
+        "n": 2,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 796417,
+          "p95_ns": 1335417
+        },
+        "vector": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 1717958,
+          "p95_ns": 3144083
+        },
+        "fusion": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 2527125,
+          "p95_ns": 4493958
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "rr@5": 0.75,
+          "p50_ns": 4016000,
+          "p95_ns": 7369833
+        }
+      }
+    },
+    "marshmallow-code/marshmallow": {
+      "original": {
+        "n": 2,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 931208,
+          "p95_ns": 1498291
+        },
+        "vector": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 2094916,
+          "p95_ns": 4092000
+        },
+        "fusion": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 3043999,
+          "p95_ns": 5612125
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "rr@5": 0.75,
+          "p50_ns": 5005916,
+          "p95_ns": 9357875
+        }
+      },
+      "no_paths": {
+        "n": 2,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 796417,
+          "p95_ns": 1335417
+        },
+        "vector": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 1717958,
+          "p95_ns": 3144083
+        },
+        "fusion": {
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "rr@5": 0.75,
+          "p50_ns": 2527125,
+          "p95_ns": 4493958
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "rr@5": 0.75,
+          "p50_ns": 4016000,
+          "p95_ns": 7369833
+        }
+      }
+    }
+  },
+  "test": {
+    "all": {
+      "original": {
+        "n": 13,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 0.9230769230769231,
+          "recall@5": 0.8589743589743589,
+          "rr@5": 0.641025641025641,
+          "p50_ns": 678625,
+          "p95_ns": 1856416
+        },
+        "vector": {
+          "hit@5": 0.9230769230769231,
+          "recall@5": 0.8782051282051282,
+          "rr@5": 0.65,
+          "p50_ns": 1621625,
+          "p95_ns": 3902834
+        },
+        "fusion": {
+          "hit@5": 0.9230769230769231,
+          "recall@5": 0.8589743589743589,
+          "rr@5": 0.6346153846153846,
+          "p50_ns": 2227583,
+          "p95_ns": 5784167
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 0.9551282051282052,
+          "rr@5": 0.6923076923076923,
+          "p50_ns": 3678500,
+          "p95_ns": 10722874
+        }
+      },
+      "no_paths": {
+        "n": 13,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 0.9230769230769231,
+          "recall@5": 0.8589743589743589,
+          "rr@5": 0.641025641025641,
+          "p50_ns": 543584,
+          "p95_ns": 1683125
+        },
+        "vector": {
+          "hit@5": 0.9230769230769231,
+          "recall@5": 0.8782051282051282,
+          "rr@5": 0.65,
+          "p50_ns": 1555458,
+          "p95_ns": 3662667
+        },
+        "fusion": {
+          "hit@5": 0.9230769230769231,
+          "recall@5": 0.8589743589743589,
+          "rr@5": 0.6346153846153846,
+          "p50_ns": 2090499,
+          "p95_ns": 5369709
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 0.9551282051282052,
+          "rr@5": 0.6538461538461539,
+          "p50_ns": 3546999,
+          "p95_ns": 10349042
+        }
+      }
+    },
+    "pallets/flask": {
+      "original": {
+        "n": 6,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 0.8333333333333334,
+          "recall@5": 0.6944444444444444,
+          "rr@5": 0.75,
+          "p50_ns": 1233833,
+          "p95_ns": 1856416
+        },
+        "vector": {
+          "hit@5": 1.0,
+          "recall@5": 0.9027777777777778,
+          "rr@5": 0.8333333333333334,
+          "p50_ns": 2572291,
+          "p95_ns": 3902834
+        },
+        "fusion": {
+          "hit@5": 1.0,
+          "recall@5": 0.8611111111111112,
+          "rr@5": 0.7916666666666666,
+          "p50_ns": 3832416,
+          "p95_ns": 5784167
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 0.9027777777777778,
+          "rr@5": 0.8333333333333334,
+          "p50_ns": 6635249,
+          "p95_ns": 10722874
+        }
+      },
+      "no_paths": {
+        "n": 6,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 0.8333333333333334,
+          "recall@5": 0.6944444444444444,
+          "rr@5": 0.75,
+          "p50_ns": 1146208,
+          "p95_ns": 1683125
+        },
+        "vector": {
+          "hit@5": 1.0,
+          "recall@5": 0.9027777777777778,
+          "rr@5": 0.8333333333333334,
+          "p50_ns": 2466834,
+          "p95_ns": 3662667
+        },
+        "fusion": {
+          "hit@5": 1.0,
+          "recall@5": 0.8611111111111112,
+          "rr@5": 0.7916666666666666,
+          "p50_ns": 3635042,
+          "p95_ns": 5369709
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 0.9027777777777778,
+          "rr@5": 0.8333333333333334,
+          "p50_ns": 6488667,
+          "p95_ns": 10349042
+        }
+      }
+    },
+    "psf/requests": {
+      "original": {
+        "n": 7,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "rr@5": 0.5476190476190477,
+          "p50_ns": 587000,
+          "p95_ns": 1229834
+        },
+        "vector": {
+          "hit@5": 0.8571428571428571,
+          "recall@5": 0.8571428571428571,
+          "rr@5": 0.4928571428571429,
+          "p50_ns": 1093334,
+          "p95_ns": 3116042
+        },
+        "fusion": {
+          "hit@5": 0.8571428571428571,
+          "recall@5": 0.8571428571428571,
+          "rr@5": 0.5,
+          "p50_ns": 1790959,
+          "p95_ns": 4367667
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "rr@5": 0.5714285714285714,
+          "p50_ns": 3120750,
+          "p95_ns": 7704251
+        }
+      },
+      "no_paths": {
+        "n": 7,
+        "candidate_recall": 1.0,
+        "bm25": {
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "rr@5": 0.5476190476190477,
+          "p50_ns": 520291,
+          "p95_ns": 1177750
+        },
+        "vector": {
+          "hit@5": 0.8571428571428571,
+          "recall@5": 0.8571428571428571,
+          "rr@5": 0.4928571428571429,
+          "p50_ns": 996208,
+          "p95_ns": 2983750
+        },
+        "fusion": {
+          "hit@5": 0.8571428571428571,
+          "recall@5": 0.8571428571428571,
+          "rr@5": 0.5,
+          "p50_ns": 1470916,
+          "p95_ns": 4179834
+        },
+        "logistic": {
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "rr@5": 0.5,
+          "p50_ns": 2445791,
+          "p95_ns": 7656667
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "issue": "marshmallow-code__marshmallow-1359",
+      "revision": "b40a0f4e33823e6d0f341f7e8684e359a99060d1",
+      "split": "validation",
+      "parse_ns": 217818625,
+      "bm25_index_ns": 5417750,
+      "vector_index_ns": 5406708,
+      "parse_failures": [],
+      "files": 12,
+      "chunks": 308,
+      "paths_removed": 6,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 12,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/marshmallow/fields.py",
+                "src/marshmallow/schema.py",
+                "src/marshmallow/exceptions.py",
+                "src/marshmallow/class_registry.py",
+                "performance/benchmark.py"
+              ],
+              "elapsed_ns": 931208,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/marshmallow/fields.py",
+                "src/marshmallow/schema.py",
+                "src/marshmallow/exceptions.py",
+                "src/marshmallow/error_store.py",
+                "src/marshmallow/class_registry.py"
+              ],
+              "elapsed_ns": 2094916,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/marshmallow/fields.py",
+                "src/marshmallow/schema.py",
+                "src/marshmallow/exceptions.py",
+                "src/marshmallow/class_registry.py",
+                "performance/benchmark.py"
+              ],
+              "elapsed_ns": 3043999,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/marshmallow/fields.py",
+                "src/marshmallow/schema.py",
+                "src/marshmallow/__init__.py",
+                "src/marshmallow/class_registry.py",
+                "src/marshmallow/error_store.py"
+              ],
+              "elapsed_ns": 5005916,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 12,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/marshmallow/fields.py",
+                "src/marshmallow/schema.py",
+                "src/marshmallow/exceptions.py",
+                "performance/benchmark.py",
+                "src/marshmallow/class_registry.py"
+              ],
+              "elapsed_ns": 796417,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/marshmallow/fields.py",
+                "src/marshmallow/schema.py",
+                "src/marshmallow/exceptions.py",
+                "src/marshmallow/error_store.py",
+                "performance/benchmark.py"
+              ],
+              "elapsed_ns": 1717958,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/marshmallow/fields.py",
+                "src/marshmallow/schema.py",
+                "src/marshmallow/exceptions.py",
+                "performance/benchmark.py",
+                "src/marshmallow/class_registry.py"
+              ],
+              "elapsed_ns": 2527125,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/marshmallow/fields.py",
+                "src/marshmallow/schema.py",
+                "src/marshmallow/__init__.py",
+                "src/marshmallow/class_registry.py",
+                "src/marshmallow/error_store.py"
+              ],
+              "elapsed_ns": 4016000,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "issue": "marshmallow-code__marshmallow-1810",
+      "revision": "23d0551569d748460c504af85996451edd685371",
+      "split": "validation",
+      "parse_ns": 239742792,
+      "bm25_index_ns": 6580334,
+      "vector_index_ns": 6160500,
+      "parse_failures": [],
+      "files": 14,
+      "chunks": 334,
+      "paths_removed": 7,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/marshmallow/schema.py",
+                "src/marshmallow/fields.py",
+                "performance/benchmark.py",
+                "src/marshmallow/utils.py",
+                "src/marshmallow/decorators.py"
+              ],
+              "elapsed_ns": 1498291,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 0.5
+            },
+            "vector": {
+              "paths": [
+                "src/marshmallow/schema.py",
+                "src/marshmallow/fields.py",
+                "performance/benchmark.py",
+                "src/marshmallow/error_store.py",
+                "src/marshmallow/class_registry.py"
+              ],
+              "elapsed_ns": 4092000,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "src/marshmallow/schema.py",
+                "src/marshmallow/fields.py",
+                "performance/benchmark.py",
+                "src/marshmallow/utils.py",
+                "src/marshmallow/class_registry.py"
+              ],
+              "elapsed_ns": 5612125,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 0.5
+            },
+            "logistic": {
+              "paths": [
+                "src/marshmallow/schema.py",
+                "src/marshmallow/fields.py",
+                "src/marshmallow/base.py",
+                "src/marshmallow/__init__.py",
+                "src/marshmallow/utils.py"
+              ],
+              "elapsed_ns": 9357875,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/marshmallow/schema.py",
+                "src/marshmallow/fields.py",
+                "performance/benchmark.py",
+                "src/marshmallow/utils.py",
+                "src/marshmallow/validate.py"
+              ],
+              "elapsed_ns": 1335417,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 0.5
+            },
+            "vector": {
+              "paths": [
+                "src/marshmallow/schema.py",
+                "src/marshmallow/fields.py",
+                "performance/benchmark.py",
+                "src/marshmallow/error_store.py",
+                "src/marshmallow/class_registry.py"
+              ],
+              "elapsed_ns": 3144083,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "src/marshmallow/schema.py",
+                "src/marshmallow/fields.py",
+                "performance/benchmark.py",
+                "src/marshmallow/class_registry.py",
+                "src/marshmallow/utils.py"
+              ],
+              "elapsed_ns": 4493958,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 0.5
+            },
+            "logistic": {
+              "paths": [
+                "src/marshmallow/schema.py",
+                "src/marshmallow/fields.py",
+                "src/marshmallow/__init__.py",
+                "src/marshmallow/base.py",
+                "src/marshmallow/class_registry.py"
+              ],
+              "elapsed_ns": 7369833,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "issue": "pallets__flask-4074",
+      "revision": "a541c2ac8b05c2b23e11bd8540088fce1abc2373",
+      "split": "test",
+      "parse_ns": 420343292,
+      "bm25_index_ns": 11445959,
+      "vector_index_ns": 11740291,
+      "parse_failures": [],
+      "files": 21,
+      "chunks": 401,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 21,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/blueprints.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/scaffold.py",
+                "src/flask/views.py"
+              ],
+              "elapsed_ns": 1107667,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/blueprints.py",
+                "src/flask/app.py",
+                "src/flask/wrappers.py",
+                "src/flask/debughelpers.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 1704792,
+              "hit@5": 1.0,
+              "recall@5": 0.75,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/blueprints.py",
+                "src/flask/app.py",
+                "src/flask/scaffold.py",
+                "src/flask/sessions.py",
+                "src/flask/testing.py"
+              ],
+              "elapsed_ns": 2838042,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/app.py",
+                "src/flask/blueprints.py",
+                "src/flask/helpers.py",
+                "src/flask/scaffold.py",
+                "src/flask/config.py"
+              ],
+              "elapsed_ns": 4574584,
+              "hit@5": 1.0,
+              "recall@5": 0.75,
+              "rr@5": 1.0
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 21,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/blueprints.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/scaffold.py",
+                "src/flask/views.py"
+              ],
+              "elapsed_ns": 1062000,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/blueprints.py",
+                "src/flask/app.py",
+                "src/flask/wrappers.py",
+                "src/flask/debughelpers.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 1618875,
+              "hit@5": 1.0,
+              "recall@5": 0.75,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/blueprints.py",
+                "src/flask/app.py",
+                "src/flask/scaffold.py",
+                "src/flask/sessions.py",
+                "src/flask/testing.py"
+              ],
+              "elapsed_ns": 2710708,
+              "hit@5": 1.0,
+              "recall@5": 0.5,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/app.py",
+                "src/flask/blueprints.py",
+                "src/flask/helpers.py",
+                "src/flask/scaffold.py",
+                "src/flask/config.py"
+              ],
+              "elapsed_ns": 4178500,
+              "hit@5": 1.0,
+              "recall@5": 0.75,
+              "rr@5": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "issue": "pallets__flask-4160",
+      "revision": "06cf349bb8b69d9946c3a6a64d32eb552cc7c28b",
+      "split": "test",
+      "parse_ns": 382605875,
+      "bm25_index_ns": 15414625,
+      "vector_index_ns": 12210958,
+      "parse_failures": [],
+      "files": 21,
+      "chunks": 402,
+      "paths_removed": 2,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 21,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/json/__init__.py",
+                "src/flask/config.py",
+                "src/flask/app.py",
+                "src/flask/cli.py",
+                "src/flask/blueprints.py"
+              ],
+              "elapsed_ns": 1728916,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/json/__init__.py",
+                "src/flask/json/tag.py",
+                "src/flask/testing.py",
+                "src/flask/sessions.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 3620041,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/json/__init__.py",
+                "src/flask/config.py",
+                "src/flask/sessions.py",
+                "src/flask/testing.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 5377624,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/app.py",
+                "src/flask/json/__init__.py",
+                "src/flask/json/tag.py",
+                "src/flask/config.py",
+                "src/flask/cli.py"
+              ],
+              "elapsed_ns": 9241499,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 21,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/json/__init__.py",
+                "src/flask/config.py",
+                "src/flask/app.py",
+                "src/flask/cli.py",
+                "src/flask/sessions.py"
+              ],
+              "elapsed_ns": 1443291,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/json/__init__.py",
+                "src/flask/json/tag.py",
+                "src/flask/testing.py",
+                "src/flask/sessions.py",
+                "src/flask/wrappers.py"
+              ],
+              "elapsed_ns": 2820083,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/json/__init__.py",
+                "src/flask/sessions.py",
+                "src/flask/config.py",
+                "src/flask/testing.py",
+                "src/flask/json/tag.py"
+              ],
+              "elapsed_ns": 4292291,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/app.py",
+                "src/flask/json/__init__.py",
+                "src/flask/json/tag.py",
+                "src/flask/config.py",
+                "src/flask/cli.py"
+              ],
+              "elapsed_ns": 7650291,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "issue": "pallets__flask-4642",
+      "revision": "97298e06fe19298c3ff9d2e0ed9ba70bb3fda2c8",
+      "split": "test",
+      "parse_ns": 378129292,
+      "bm25_index_ns": 11233958,
+      "vector_index_ns": 11275125,
+      "parse_failures": [],
+      "files": 21,
+      "chunks": 405,
+      "paths_removed": 6,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 21,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/cli.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/sessions.py",
+                "src/flask/helpers.py"
+              ],
+              "elapsed_ns": 1856416,
+              "hit@5": 1.0,
+              "recall@5": 0.6666666666666666,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/cli.py",
+                "src/flask/testing.py",
+                "src/flask/app.py",
+                "src/flask/ctx.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 3902834,
+              "hit@5": 1.0,
+              "recall@5": 0.6666666666666666,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/cli.py",
+                "src/flask/app.py",
+                "src/flask/testing.py",
+                "src/flask/config.py",
+                "src/flask/ctx.py"
+              ],
+              "elapsed_ns": 5784167,
+              "hit@5": 1.0,
+              "recall@5": 0.6666666666666666,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/cli.py",
+                "src/flask/app.py",
+                "src/flask/ctx.py",
+                "src/flask/config.py",
+                "src/flask/sessions.py"
+              ],
+              "elapsed_ns": 10528750,
+              "hit@5": 1.0,
+              "recall@5": 0.6666666666666666,
+              "rr@5": 1.0
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 21,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/cli.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/sessions.py",
+                "src/flask/ctx.py"
+              ],
+              "elapsed_ns": 1683125,
+              "hit@5": 1.0,
+              "recall@5": 0.6666666666666666,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/cli.py",
+                "src/flask/testing.py",
+                "src/flask/app.py",
+                "src/flask/ctx.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 3662667,
+              "hit@5": 1.0,
+              "recall@5": 0.6666666666666666,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/cli.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/ctx.py",
+                "src/flask/testing.py"
+              ],
+              "elapsed_ns": 5369709,
+              "hit@5": 1.0,
+              "recall@5": 0.6666666666666666,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/cli.py",
+                "src/flask/app.py",
+                "src/flask/ctx.py",
+                "src/flask/config.py",
+                "src/flask/sessions.py"
+              ],
+              "elapsed_ns": 9788459,
+              "hit@5": 1.0,
+              "recall@5": 0.6666666666666666,
+              "rr@5": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "issue": "pallets__flask-4935",
+      "revision": "fa1ee7066807c21256e90089731c548b313394d2",
+      "split": "test",
+      "parse_ns": 404059834,
+      "bm25_index_ns": 15157208,
+      "vector_index_ns": 12757250,
+      "parse_failures": [],
+      "files": 22,
+      "chunks": 440,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 22,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/app.py",
+                "src/flask/blueprints.py",
+                "src/flask/wrappers.py",
+                "src/flask/config.py",
+                "src/flask/cli.py"
+              ],
+              "elapsed_ns": 1681625,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "vector": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/blueprints.py",
+                "src/flask/json/provider.py",
+                "src/flask/testing.py",
+                "src/flask/app.py"
+              ],
+              "elapsed_ns": 3742458,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/blueprints.py",
+                "src/flask/app.py",
+                "src/flask/sessions.py",
+                "src/flask/cli.py"
+              ],
+              "elapsed_ns": 5450749,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/app.py",
+                "src/flask/blueprints.py",
+                "src/flask/config.py",
+                "src/flask/templating.py",
+                "src/flask/__main__.py"
+              ],
+              "elapsed_ns": 10722874,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 22,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/app.py",
+                "src/flask/blueprints.py",
+                "src/flask/wrappers.py",
+                "src/flask/config.py",
+                "src/flask/cli.py"
+              ],
+              "elapsed_ns": 1578333,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "vector": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/blueprints.py",
+                "src/flask/json/provider.py",
+                "src/flask/testing.py",
+                "src/flask/app.py"
+              ],
+              "elapsed_ns": 3585917,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/blueprints.py",
+                "src/flask/app.py",
+                "src/flask/sessions.py",
+                "src/flask/cli.py"
+              ],
+              "elapsed_ns": 5187292,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/app.py",
+                "src/flask/blueprints.py",
+                "src/flask/config.py",
+                "src/flask/templating.py",
+                "src/flask/__main__.py"
+              ],
+              "elapsed_ns": 10349042,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "issue": "pallets__flask-4992",
+      "revision": "4c288bc97ea371817199908d0d9b12de9dae327e",
+      "split": "test",
+      "parse_ns": 407316708,
+      "bm25_index_ns": 15928250,
+      "vector_index_ns": 12765209,
+      "parse_failures": [],
+      "files": 22,
+      "chunks": 408,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 22,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/config.py",
+                "src/flask/app.py",
+                "src/flask/helpers.py",
+                "src/flask/sessions.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 1233833,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/config.py",
+                "src/flask/scaffold.py",
+                "src/flask/json/__init__.py",
+                "src/flask/sessions.py",
+                "src/flask/app.py"
+              ],
+              "elapsed_ns": 2572291,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/config.py",
+                "src/flask/app.py",
+                "src/flask/scaffold.py",
+                "src/flask/sessions.py",
+                "src/flask/helpers.py"
+              ],
+              "elapsed_ns": 3832416,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/config.py",
+                "src/flask/app.py",
+                "src/flask/json/__init__.py",
+                "src/flask/helpers.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 6635249,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 22,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/config.py",
+                "src/flask/app.py",
+                "src/flask/helpers.py",
+                "src/flask/sessions.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 1146208,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/config.py",
+                "src/flask/scaffold.py",
+                "src/flask/json/__init__.py",
+                "src/flask/sessions.py",
+                "src/flask/app.py"
+              ],
+              "elapsed_ns": 2466834,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/config.py",
+                "src/flask/app.py",
+                "src/flask/scaffold.py",
+                "src/flask/sessions.py",
+                "src/flask/helpers.py"
+              ],
+              "elapsed_ns": 3635042,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/config.py",
+                "src/flask/app.py",
+                "src/flask/json/__init__.py",
+                "src/flask/helpers.py",
+                "src/flask/scaffold.py"
+              ],
+              "elapsed_ns": 6488667,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "issue": "pallets__flask-5014",
+      "revision": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+      "split": "test",
+      "parse_ns": 422881834,
+      "bm25_index_ns": 11455250,
+      "vector_index_ns": 11526833,
+      "parse_failures": [],
+      "files": 22,
+      "chunks": 408,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 21,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/debughelpers.py",
+                "src/flask/ctx.py"
+              ],
+              "elapsed_ns": 540292,
+              "hit@5": 0.0,
+              "recall@5": 0.0,
+              "rr@5": 0.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/blueprints.py",
+                "src/flask/cli.py",
+                "src/flask/debughelpers.py",
+                "src/flask/app.py"
+              ],
+              "elapsed_ns": 978875,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/app.py",
+                "src/flask/debughelpers.py",
+                "src/flask/blueprints.py",
+                "src/flask/config.py"
+              ],
+              "elapsed_ns": 1544500,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/blueprints.py",
+                "src/flask/wrappers.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/debughelpers.py"
+              ],
+              "elapsed_ns": 2157916,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 21,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/debughelpers.py",
+                "src/flask/ctx.py"
+              ],
+              "elapsed_ns": 503041,
+              "hit@5": 0.0,
+              "recall@5": 0.0,
+              "rr@5": 0.0
+            },
+            "vector": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/blueprints.py",
+                "src/flask/cli.py",
+                "src/flask/debughelpers.py",
+                "src/flask/app.py"
+              ],
+              "elapsed_ns": 869583,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "src/flask/wrappers.py",
+                "src/flask/app.py",
+                "src/flask/debughelpers.py",
+                "src/flask/blueprints.py",
+                "src/flask/config.py"
+              ],
+              "elapsed_ns": 1394666,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "logistic": {
+              "paths": [
+                "src/flask/blueprints.py",
+                "src/flask/wrappers.py",
+                "src/flask/app.py",
+                "src/flask/config.py",
+                "src/flask/debughelpers.py"
+              ],
+              "elapsed_ns": 1985082,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "issue": "psf__requests-2413",
+      "revision": "d2d576b6b1101e2871c82f63adf2c2b534c2dabc",
+      "split": "test",
+      "parse_ns": 265595334,
+      "bm25_index_ns": 5866208,
+      "vector_index_ns": 6385959,
+      "parse_failures": [],
+      "files": 14,
+      "chunks": 249,
+      "paths_removed": 2,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/compat.py",
+                "requests/adapters.py",
+                "requests/certs.py"
+              ],
+              "elapsed_ns": 678625,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "vector": {
+              "paths": [
+                "requests/utils.py",
+                "requests/models.py",
+                "requests/compat.py",
+                "requests/cookies.py",
+                "requests/certs.py"
+              ],
+              "elapsed_ns": 1093334,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/compat.py",
+                "requests/cookies.py",
+                "requests/certs.py"
+              ],
+              "elapsed_ns": 1790959,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "logistic": {
+              "paths": [
+                "requests/utils.py",
+                "requests/compat.py",
+                "requests/models.py",
+                "requests/cookies.py",
+                "requests/certs.py"
+              ],
+              "elapsed_ns": 3120750,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/compat.py",
+                "requests/adapters.py",
+                "requests/certs.py"
+              ],
+              "elapsed_ns": 504125,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "vector": {
+              "paths": [
+                "requests/utils.py",
+                "requests/models.py",
+                "requests/compat.py",
+                "requests/cookies.py",
+                "requests/certs.py"
+              ],
+              "elapsed_ns": 951041,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/compat.py",
+                "requests/cookies.py",
+                "requests/certs.py"
+              ],
+              "elapsed_ns": 1470916,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "logistic": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/compat.py",
+                "requests/cookies.py",
+                "requests/certs.py"
+              ],
+              "elapsed_ns": 2320041,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "issue": "psf__requests-2674",
+      "revision": "0be38a0c37c59c4b66ce908731da15b401655113",
+      "split": "test",
+      "parse_ns": 244407083,
+      "bm25_index_ns": 7876166,
+      "vector_index_ns": 6048292,
+      "parse_failures": [],
+      "files": 14,
+      "chunks": 250,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/sessions.py",
+                "requests/utils.py",
+                "requests/cookies.py"
+              ],
+              "elapsed_ns": 569709,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "requests/exceptions.py",
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/__init__.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 977708,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/exceptions.py",
+                "requests/sessions.py",
+                "requests/utils.py"
+              ],
+              "elapsed_ns": 1565459,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "requests/exceptions.py",
+                "requests/api.py",
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 2456084,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/sessions.py",
+                "requests/utils.py",
+                "requests/cookies.py"
+              ],
+              "elapsed_ns": 530750,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "requests/exceptions.py",
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/__init__.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 922375,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/exceptions.py",
+                "requests/sessions.py",
+                "requests/utils.py"
+              ],
+              "elapsed_ns": 1467750,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "requests/exceptions.py",
+                "requests/api.py",
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 2445791,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.3333333333333333
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "issue": "psf__requests-2873",
+      "revision": "4e89ba707714e3b58a46c2ed9e220cff8b7f1e6a",
+      "split": "test",
+      "parse_ns": 234798167,
+      "bm25_index_ns": 6050541,
+      "vector_index_ns": 5929208,
+      "parse_failures": [],
+      "files": 14,
+      "chunks": 255,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/api.py",
+                "requests/models.py",
+                "requests/__init__.py",
+                "requests/utils.py",
+                "requests/adapters.py"
+              ],
+              "elapsed_ns": 612875,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "vector": {
+              "paths": [
+                "requests/api.py",
+                "requests/models.py",
+                "requests/__init__.py",
+                "requests/compat.py",
+                "requests/utils.py"
+              ],
+              "elapsed_ns": 1432708,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.2
+            },
+            "fusion": {
+              "paths": [
+                "requests/api.py",
+                "requests/models.py",
+                "requests/__init__.py",
+                "requests/utils.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 2065499,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "logistic": {
+              "paths": [
+                "requests/api.py",
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/adapters.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 3155999,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/api.py",
+                "requests/models.py",
+                "requests/__init__.py",
+                "requests/utils.py",
+                "requests/adapters.py"
+              ],
+              "elapsed_ns": 543584,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "vector": {
+              "paths": [
+                "requests/api.py",
+                "requests/models.py",
+                "requests/__init__.py",
+                "requests/compat.py",
+                "requests/utils.py"
+              ],
+              "elapsed_ns": 1189459,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.2
+            },
+            "fusion": {
+              "paths": [
+                "requests/api.py",
+                "requests/models.py",
+                "requests/__init__.py",
+                "requests/utils.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 1747459,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "logistic": {
+              "paths": [
+                "requests/api.py",
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/adapters.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 2833251,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.3333333333333333
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "issue": "psf__requests-2931",
+      "revision": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+      "split": "test",
+      "parse_ns": 234352500,
+      "bm25_index_ns": 5823375,
+      "vector_index_ns": 5942167,
+      "parse_failures": [],
+      "files": 14,
+      "chunks": 255,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/__init__.py",
+                "requests/utils.py",
+                "requests/models.py",
+                "requests/sessions.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 457458,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.3333333333333333
+            },
+            "vector": {
+              "paths": [
+                "requests/structures.py",
+                "requests/auth.py",
+                "requests/api.py",
+                "requests/exceptions.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 642708,
+              "hit@5": 0.0,
+              "recall@5": 0.0,
+              "rr@5": 0.0
+            },
+            "fusion": {
+              "paths": [
+                "requests/auth.py",
+                "requests/api.py",
+                "requests/utils.py",
+                "requests/sessions.py",
+                "requests/__init__.py"
+              ],
+              "elapsed_ns": 1117999,
+              "hit@5": 0.0,
+              "recall@5": 0.0,
+              "rr@5": 0.0
+            },
+            "logistic": {
+              "paths": [
+                "requests/api.py",
+                "requests/utils.py",
+                "requests/models.py",
+                "requests/sessions.py",
+                "requests/auth.py"
+              ],
+              "elapsed_ns": 1529749,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/__init__.py",
+                "requests/utils.py",
+                "requests/models.py",
+                "requests/sessions.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 389375,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.3333333333333333
+            },
+            "vector": {
+              "paths": [
+                "requests/structures.py",
+                "requests/auth.py",
+                "requests/api.py",
+                "requests/exceptions.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 588708,
+              "hit@5": 0.0,
+              "recall@5": 0.0,
+              "rr@5": 0.0
+            },
+            "fusion": {
+              "paths": [
+                "requests/auth.py",
+                "requests/api.py",
+                "requests/utils.py",
+                "requests/sessions.py",
+                "requests/__init__.py"
+              ],
+              "elapsed_ns": 992083,
+              "hit@5": 0.0,
+              "recall@5": 0.0,
+              "rr@5": 0.0
+            },
+            "logistic": {
+              "paths": [
+                "requests/api.py",
+                "requests/utils.py",
+                "requests/models.py",
+                "requests/sessions.py",
+                "requests/auth.py"
+              ],
+              "elapsed_ns": 1387708,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.3333333333333333
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "issue": "psf__requests-3362",
+      "revision": "36453b95b13079296776d11b09cab2567ea3e703",
+      "split": "test",
+      "parse_ns": 232258584,
+      "bm25_index_ns": 7941750,
+      "vector_index_ns": 6325792,
+      "parse_failures": [],
+      "files": 14,
+      "chunks": 261,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/structures.py",
+                "requests/adapters.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 479750,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "vector": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/cookies.py",
+                "requests/adapters.py",
+                "requests/structures.py"
+              ],
+              "elapsed_ns": 1001750,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/structures.py",
+                "requests/adapters.py",
+                "requests/cookies.py"
+              ],
+              "elapsed_ns": 1498916,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "logistic": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/structures.py",
+                "requests/adapters.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 2251041,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 14,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/structures.py",
+                "requests/adapters.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 429333,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "vector": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/cookies.py",
+                "requests/adapters.py",
+                "requests/structures.py"
+              ],
+              "elapsed_ns": 996208,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "fusion": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/structures.py",
+                "requests/adapters.py",
+                "requests/cookies.py"
+              ],
+              "elapsed_ns": 1440000,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            },
+            "logistic": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/structures.py",
+                "requests/adapters.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 2226125,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "issue": "psf__requests-3738",
+      "revision": "ca15d4808734c86801c8f3d80c9152c35a163dc3",
+      "split": "test",
+      "parse_ns": 251137875,
+      "bm25_index_ns": 6444958,
+      "vector_index_ns": 6773167,
+      "parse_failures": [],
+      "files": 15,
+      "chunks": 268,
+      "paths_removed": 0,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 15,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/sessions.py",
+                "requests/adapters.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 587000,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "requests/models.py",
+                "requests/adapters.py",
+                "requests/utils.py",
+                "requests/sessions.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 1621625,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/adapters.py",
+                "requests/sessions.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 2227583,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/sessions.py",
+                "requests/adapters.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 3678500,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 15,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/sessions.py",
+                "requests/adapters.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 520291,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "vector": {
+              "paths": [
+                "requests/models.py",
+                "requests/adapters.py",
+                "requests/utils.py",
+                "requests/sessions.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 1555458,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "fusion": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/adapters.py",
+                "requests/sessions.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 2090499,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            },
+            "logistic": {
+              "paths": [
+                "requests/models.py",
+                "requests/utils.py",
+                "requests/sessions.py",
+                "requests/adapters.py",
+                "requests/api.py"
+              ],
+              "elapsed_ns": 3546999,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "issue": "psf__requests-5087",
+      "revision": "a4c18cd733f97b5659a29589432d8a39e7a0de87",
+      "split": "test",
+      "parse_ns": 322551459,
+      "bm25_index_ns": 7072583,
+      "vector_index_ns": 7506500,
+      "parse_failures": [],
+      "files": 18,
+      "chunks": 292,
+      "paths_removed": 2,
+      "runs": [
+        {
+          "variant": "original",
+          "candidates": 18,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/help.py",
+                "requests/__init__.py",
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 1229834,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "vector": {
+              "paths": [
+                "requests/help.py",
+                "requests/exceptions.py",
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/__init__.py"
+              ],
+              "elapsed_ns": 3116042,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "fusion": {
+              "paths": [
+                "requests/help.py",
+                "requests/adapters.py",
+                "requests/__init__.py",
+                "requests/models.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 4367667,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "logistic": {
+              "paths": [
+                "requests/help.py",
+                "requests/models.py",
+                "requests/adapters.py",
+                "requests/sessions.py",
+                "requests/utils.py"
+              ],
+              "elapsed_ns": 7704251,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        },
+        {
+          "variant": "no_paths",
+          "candidates": 18,
+          "candidate_recall": 1.0,
+          "methods": {
+            "bm25": {
+              "paths": [
+                "requests/help.py",
+                "requests/__init__.py",
+                "requests/adapters.py",
+                "requests/models.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 1177750,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "vector": {
+              "paths": [
+                "requests/help.py",
+                "requests/adapters.py",
+                "requests/exceptions.py",
+                "requests/models.py",
+                "requests/__init__.py"
+              ],
+              "elapsed_ns": 2983750,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "fusion": {
+              "paths": [
+                "requests/help.py",
+                "requests/adapters.py",
+                "requests/__init__.py",
+                "requests/models.py",
+                "requests/sessions.py"
+              ],
+              "elapsed_ns": 4179834,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.25
+            },
+            "logistic": {
+              "paths": [
+                "requests/help.py",
+                "requests/models.py",
+                "requests/adapters.py",
+                "requests/sessions.py",
+                "requests/utils.py"
+              ],
+              "elapsed_ns": 7656667,
+              "hit@5": 1.0,
+              "recall@5": 1.0,
+              "rr@5": 0.5
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

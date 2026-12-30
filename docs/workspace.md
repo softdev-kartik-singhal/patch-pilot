@@ -15,3 +15,5 @@ The browser gets an opaque HttpOnly same-site reviewer cookie. SQLite at .patchp
 | POST /reveal/trailbook/T1 with the unchanged sample rank request | 200 `{"paths":["dates.py"]}` |
 
 Unknown snapshots and inaccessible results return 404. Queries before readiness return 409 `{"detail":"Build this snapshot first"}`. Whitespace returns 422 `{"detail":"Empty report"}`. Invalid limits also return 422. Fix reveal checks for the exact sample text. This prevents accidental viewing during exploration. Public benchmark labels are discoverable elsewhere. Use /docs for live schemas.
+
+For historical samples the reveal response also includes the original patch. The browser renders it as escaped, selectable text under **View historical diff**. It never applies patches. Historical IDs appear next to the revision in the snapshot menu. The production UI uses the offline cosine engine for fusion. The heavy encoder and trained model are isolated in the study command.

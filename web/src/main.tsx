@@ -182,7 +182,12 @@ function Explorer({ sample }: { sample: Sample }) {
   const [method, mode] = useState("fusion");
   const [result, setResult] = useState<Result>();
   const [selected, select] = useState(0);
-  const [fix, reveal] = useState<string[]>();
+  const [answer, reveal] = useState<{
+    queryId: string;
+    paths: string[];
+    patch?: string;
+  }>();
+  const fix = answer?.queryId === result?.queryId ? answer : undefined;
   const [pending, busy] = useState(true);
   const [error, setError] = useState("");
   const [warnings, warn] = useState(0);
@@ -199,7 +204,7 @@ function Explorer({ sample }: { sample: Sample }) {
     clear();
     busy(true);
     try {
-      await call("/snapshots", request);
+      await call("/snapshots", { snapshot: sample.id });
       for (let n = 0; n < 100; n++) {
         const state = await call<{
           status: string;
@@ -230,14 +235,12 @@ function Explorer({ sample }: { sample: Sample }) {
     }
     try {
       reportError(false);
-      reveal(
-        (
-          await call<{ paths: string[] }>(
-            "/reveal/" + sample.id + "/" + id,
-            request,
-          )
-        ).paths,
+      if (!result) return;
+      const data = await call<{ paths: string[]; patch?: string }>(
+        "/reveal/" + sample.id + "/" + id,
+        request,
       );
+      reveal({ ...data, queryId: result.queryId });
     } catch {
       reportError(true);
     }
@@ -351,9 +354,15 @@ function Explorer({ sample }: { sample: Sample }) {
                       ? "expected files"
                       : "historical fix"}
                   </button>
-                  {fix?.map((p) => (
+                  {fix?.paths.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
+                  {fix?.patch && (
+                    <details>
+                      <summary>View historical diff</summary>
+                      <pre tabIndex={0}>{fix.patch}</pre>
+                    </details>
+                  )}
                 </div>
               )}
             </>
@@ -416,7 +425,9 @@ function App() {
               <select value={index} onChange={(e) => pick(+e.target.value)}>
                 {samples.map((s, i) => (
                   <option value={i} key={s.id}>
-                    {s.repo} · {s.revision.slice(0, 8)}
+                    {s.repo}
+                    {i > 0 ? " #" + s.id.split("-").at(-1) : ""} ·{" "}
+                    {s.revision.slice(0, 8)}
                   </option>
                 ))}
               </select>

@@ -17,3 +17,9 @@ def test_rank_union(tmp_path):
     with pytest.raises(FileNotFoundError):
         Encoder(tmp_path / "absent")
     assert Search(chunks).rank("day")[0]["path"] == "x.py"
+
+
+def test_reject_unverified_checkpoint(tmp_path):
+    (tmp_path / "pytorch_model.bin").write_text("untrusted")
+    with pytest.raises(ValueError, match="checkpoint"):
+        Encoder(tmp_path)

@@ -33,6 +33,8 @@ try {
       await p.locator(".hot").first().waitFor();
       await p.getByText("Reveal historical fix").click();
       await p.locator(".answer p").first().waitFor();
+      await p.getByText("View historical diff").click();
+      assert((await p.locator("pre").innerText()).includes("diff --git"));
       await selector.selectOption("0");
       await p.locator(".hot").first().waitFor();
     }

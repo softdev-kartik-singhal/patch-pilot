@@ -8,10 +8,25 @@ from .index import Chunk
 from .hybrid import grouped
 
 
+def verify_weights(path: Path) -> None:
+    digest = sha256()
+    with path.open("rb") as stream:
+        for buf in iter(lambda: stream.read(1048576), b""):
+            digest.update(buf)
+    if (
+        digest.hexdigest()
+        != "28b61fd8fa069f6bc966f4cb9572a4026ab2a784fca8fb224020d91b744e32d6"
+    ):
+        raise ValueError("unexpected CodeBERT checkpoint")
+
+
 class Encoder:
     def __init__(self, folder: Path):
         if not folder.is_dir():
             raise FileNotFoundError("missing local encoder")
+        binary = folder / "pytorch_model.bin"
+        if binary.exists():
+            verify_weights(binary)
         self.np = import_module("numpy")
         self.torch = import_module("torch")
         self.faiss = import_module("faiss")
@@ -20,12 +35,15 @@ class Encoder:
             str(folder), local_files_only=True
         )
         self.model = hf.AutoModel.from_pretrained(
-            str(folder), local_files_only=True, use_safetensors=True
+            str(folder),
+            local_files_only=True,
+            use_safetensors=not binary.exists(),
+            weights_only=True,
         ).eval()
         self.model.requires_grad_(False)
         digest = sha256(b"masked-mean-128-v1")
         for path in sorted(folder.iterdir()):
-            if path.suffix in (".safetensors", ".json", ".txt"):
+            if path.suffix in (".safetensors", ".bin", ".json", ".txt"):
                 with path.open("rb") as stream:
                     for buf in iter(lambda: stream.read(1048576), b""):
                         digest.update(buf)

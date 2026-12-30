@@ -151,7 +151,11 @@ def create(db: Path = Path(".patchpilot/reviews.sqlite")) -> FastAPI:
         item = get(body.snapshot)
         start = time.perf_counter_ns()
         lexical = item.search.candidates(body.issue)
-        fused = combine(lexical, item.cosine.candidates(body.issue))
+        fused = (
+            combine(lexical, item.cosine.candidates(body.issue))
+            if body.method == "fusion"
+            else []
+        )
         files = (fused if body.method == "fusion" else lexical)[: body.k]
         elapsed = time.perf_counter_ns() - start
         owner = request.cookies.get("reviewer") or uuid4().hex
@@ -197,7 +201,10 @@ def create(db: Path = Path(".patchpilot/reviews.sqlite")) -> FastAPI:
                 paths=json.loads(Path("evaluator/labels.json").read_text())[issue]
             )
         record = next(r for r in verified(False) if r["instance_id"] == issue)
-        return dict(paths=labels(record["patch"], set(item.sources))["relevant"])
+        return dict(
+            paths=labels(record["patch"], set(item.sources))["relevant"],
+            patch=record["patch"],
+        )
 
     @app.post("/feedback")
     def feedback(body: Review, request: Request):

@@ -332,3 +332,12 @@ code {
     white-space: nowrap;
   }
 }
+.answer pre {
+  overflow: auto;
+  max-height: 400px;
+  padding: 12px;
+  background: #132524;
+  color: #e3efed;
+  border-radius: 8px;
+  font-size: 13px;
+}
