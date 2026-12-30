@@ -1,0 +1,5 @@
+{
+  "T1": "DateFormatter shows the month before the day for a journal date.",
+  "T2": "Converting miles to kilometers shrinks the trail distance.",
+  "T3": "Trip summary for 59 seconds shows 0 minutes. Round elapsed time up and use a singular unit label for 1 minute."
+}

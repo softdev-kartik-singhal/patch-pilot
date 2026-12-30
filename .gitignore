@@ -1,0 +1,7 @@
+.venv/
+.env*
+!.env.example
+__pycache__/
+.*_cache/
+.patchpilot/
+.DS_Store

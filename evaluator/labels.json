@@ -1,0 +1,5 @@
+{
+  "T1": ["dates.py"],
+  "T2": ["distance.py"],
+  "T3": ["duration.py", "summary.py"]
+}
