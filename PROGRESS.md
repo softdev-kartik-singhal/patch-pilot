@@ -41,3 +41,7 @@ Added `make verify-release` to replay both studies and check ranked paths and me
 ## Parameter and error handling audit
 
 The latest suite has 67 passing tests and checks 18 Python modules. Ranking rejects coercible limits and unexpected fields. Invalid JSON, duplicate keys and oversized bodies return client errors. Missing reveal data and runtime SQLite failures have retryable responses. CLI checks cover invalid flags, blank roots and revisions, unreadable index structures and preserving a previous index after a failed rebuild. Chrome tests inject one 503 each for ranking, source display, feedback and reveal and verify successful retries at desktop and mobile widths. The earlier counts in the release handoff describe the previous commit.
+
+## Project handbook and interview materials
+
+[Handbook](docs/handbook.md) and [print edition](docs/PatchPilot-Handbook.pdf) cover the implementation through 2e79e9d. The PDF appends the existing interviews/session.md and interviews/release.md drills. Regenerate [evaluation.csv](docs/evaluation.csv) with `python -m study.matrix > docs/evaluation.csv`. Its 208 rows cover both recorded runs, original and path-removed queries, four methods per run and the same 13 held-out issues. The CSV regression test checks that the committed export matches the reports. No new training or timing measurements were used for this documentation.

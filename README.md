@@ -2,6 +2,10 @@
 
 Find likely Python files for a maintenance report at a committed Git revision. Browse ranked files, inspect matching lines and compare your search with historical fixes. The CLI and browser workspace read local Git objects and run on CPU. The default search needs no model weights, account or API key.
 
+**[Read the project handbook](docs/handbook.md)** · [Download the 27-page PDF](https://github.com/softdev-kartik-singhal/patch-pilot/raw/main/docs/PatchPilot-Handbook.pdf) · [Explore the evaluation matrix](docs/evaluation.csv)
+
+The handbook follows one bug through the system, explains the stack and training data, and compares all 13 historical issues. For interview preparation, start on PDF page 19. Pages 21–27 contain 35 practice questions with model answers, seven whiteboard problems and seven exercises.
+
 ![PatchPilot searching the synthetic trip report and highlighting a matching Python function](docs/workspace.png)
 
 ## Clean start on macOS

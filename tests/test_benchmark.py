@@ -63,3 +63,20 @@ def test_replay_rejects_rank_changes_and_fallback():
         verify_replay(actual, expected)
     with pytest.raises(ValueError, match="fallback"):
         verify_replay(expected | {"encoder_fallback": "FileNotFoundError"}, expected)
+
+
+def test_evaluation_csv():
+    import csv
+    from io import StringIO
+    from pathlib import Path
+    from study.matrix import export
+
+    output = StringIO()
+    export(output)
+    assert output.getvalue() == Path("docs/evaluation.csv").read_text()
+    rows = list(csv.DictReader(StringIO(output.getvalue())))
+    keys = {(r["issue"], r["run"], r["variant"], r["method"]) for r in rows}
+    assert len(rows) == len(keys) == 13 * 2 * 2 * 4
+    for row in rows:
+        rank = row["first_hit_rank_at_5"]
+        assert float(row["rr_at_5"]) == (1 / int(rank) if rank else 0)
