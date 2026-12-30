@@ -11,7 +11,10 @@ def test_review(tmp_path):
     body = {"snapshot": "trailbook", "issue": sample["issues"]["T1"]}
     assert client.post("/rank", json=body).status_code == 409
     assert client.post("/snapshots", json={"snapshot": "../"}).status_code == 404
-    assert client.post("/snapshots", json=body).status_code == 202
+    assert (
+        client.post("/snapshots", json={"snapshot": body["snapshot"]}).status_code
+        == 202
+    )
     assert client.get("/snapshots/trailbook").json()["status"] == "ready"
     for bad in ({"issue": " "}, {"k": 6}):
         assert client.post("/rank", json=body | bad).status_code == 422
@@ -47,8 +50,8 @@ def test_snapshot_retry_and_invalid_reveal(tmp_path, monkeypatch):
 
     with monkeypatch.context() as ctx:
         ctx.setattr(api, "load", failed_build)
-        client.post("/snapshots", json=body)
+        client.post("/snapshots", json={"snapshot": body["snapshot"]})
         assert client.get("/snapshots/trailbook").json()["status"] == "failed"
-    client.post("/snapshots", json=body)
+    client.post("/snapshots", json={"snapshot": body["snapshot"]})
     assert client.post("/reveal/trailbook/T1", json=body).status_code == 404
     assert client.post("/rank", json=body | {"method": "bm25"}).json()["files"] == []

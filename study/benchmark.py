@@ -147,6 +147,13 @@ def main():
         "--verify", type=Path, help="Compare rankings and scores against a saved report"
     )
     args = parser.parse_args()
+    reference = None
+    if args.verify:
+        reference = json.loads(args.verify.read_bytes())
+        if not isinstance(reference, dict) or not isinstance(
+            reference.get("rows"), list
+        ):
+            raise ValueError("invalid verification report")
     start = clock()
     encoder = None
     fallback = None
@@ -193,8 +200,8 @@ def main():
         rows=rows,
     )
     del output["machine"]["node"]
-    if args.verify:
-        verify_replay(output, json.loads(args.verify.read_bytes()))
+    if reference is not None:
+        verify_replay(output, reference)
         print(f"Verified {len(rows)} cases against {args.verify}", file=sys.stderr)
     print(json.dumps(output, indent=2))
     if failures:
@@ -202,4 +209,15 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        ImportError,
+        subprocess.CalledProcessError,
+    ) as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
+        sys.exit(1)

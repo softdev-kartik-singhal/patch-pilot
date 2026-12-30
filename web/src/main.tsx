@@ -22,18 +22,37 @@ type Result = {
   elapsedNs: number;
 };
 async function call<T>(url: string, data?: unknown): Promise<T> {
-  const res = await fetch(
-    url,
-    data === undefined
-      ? {}
-      : {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
-        },
-  );
-  if (!res.ok) throw Error("Request failed (" + res.status + ").");
-  return res.json();
+  const signal = AbortSignal.timeout(15000);
+  try {
+    const res = await fetch(
+      url,
+      data === undefined
+        ? { signal }
+        : {
+            signal,
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          },
+    );
+    if (!res.ok) {
+      const error = await res.json().catch(() => null);
+      throw Error(
+        typeof error?.detail === "string"
+          ? error.detail
+          : "Request failed (" + res.status + ").",
+      );
+    }
+    return await res.json();
+  } catch (error) {
+    if (signal.aborted)
+      throw Error("The server took too long to respond. Retry the request.");
+    if (error instanceof TypeError)
+      throw Error("Cannot reach PatchPilot. Check the local server and retry.");
+    if (error instanceof SyntaxError)
+      throw Error("Unexpected server response. Retry the request.");
+    throw error;
+  }
 }
 
 function Source({
@@ -54,6 +73,7 @@ function Source({
   const focus = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let active = true;
+    setStatus("Loading source…");
     call<{ source: string }>(
       "/source/" + sample.id + "?path=" + encodeURIComponent(hit.path),
     )
@@ -191,17 +211,18 @@ function Explorer({ sample }: { sample: Sample }) {
   const [pending, busy] = useState(true);
   const [error, setError] = useState("");
   const [warnings, warn] = useState(0);
-  const [revealError, reportError] = useState(false);
+  const [revealError, reportError] = useState("");
   const request = { snapshot: sample.id, issue, method };
   function clear() {
     setResult(undefined);
     select(0);
     reveal(undefined);
-    reportError(false);
+    reportError("");
     setError("");
   }
   async function run() {
     clear();
+    warn(0);
     busy(true);
     try {
       await call("/snapshots", { snapshot: sample.id });
@@ -234,15 +255,15 @@ function Explorer({ sample }: { sample: Sample }) {
       return;
     }
     try {
-      reportError(false);
+      reportError("");
       if (!result) return;
       const data = await call<{ paths: string[]; patch?: string }>(
         "/reveal/" + sample.id + "/" + id,
         request,
       );
       reveal({ ...data, queryId: result.queryId });
-    } catch {
-      reportError(true);
+    } catch (error) {
+      reportError((error as Error).message);
     }
   }
   const hit = result?.files[selected];
@@ -354,6 +375,7 @@ function Explorer({ sample }: { sample: Sample }) {
                       ? "expected files"
                       : "historical fix"}
                   </button>
+                  {revealError && <p role="alert">{revealError}</p>}
                   {fix?.paths.map((p) => (
                     <p key={p}>{p}</p>
                   ))}

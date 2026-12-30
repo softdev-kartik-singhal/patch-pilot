@@ -37,3 +37,7 @@ The historical adapter and subsequent milestones below supersede the earlier con
 ## Final validation
 
 Added `make verify-release` to replay both studies and check ranked paths and metrics against the release artifacts. Both runs matched on all 15 validation and test cases, including their path-removed variants. The dense replay used the pinned local model and existing cached source vectors. The regression test rejects reordered files and accidental fallback. The original study artifacts are unchanged.
+
+## Parameter and error handling audit
+
+The latest suite has 67 passing tests and checks 18 Python modules. Ranking rejects coercible limits and unexpected fields. Invalid JSON, duplicate keys and oversized bodies return client errors. Missing reveal data and runtime SQLite failures have retryable responses. CLI checks cover invalid flags, blank roots and revisions, unreadable index structures and preserving a previous index after a failed rebuild. Chrome tests inject one 503 each for ranking, source display, feedback and reveal and verify successful retries at desktop and mobile widths. The earlier counts in the release handoff describe the previous commit.

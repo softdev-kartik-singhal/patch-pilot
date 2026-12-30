@@ -130,3 +130,22 @@ def test_cli(tmp_path):
     changed = cli("evaluate")
     assert changed["averages"]["hit@5"] == 0
     assert [r["files"] for r in report["rows"]] == [r["files"] for r in changed["rows"]]
+
+    for args in (
+        ("index", "--root", ""),
+        ("index", "--revision", "HEAD"),
+        ("index", "--root", ".", "--revision", " "),
+        ("index", "--root", str(ROOT), "--revision", "no-such-branch"),
+    ):
+        assert "error" in cli(*args, status=1)
+        assert first == cache.read_bytes()
+    for args in (("search",), ("search", "date", "-k", "two"), ("index", "--unknown")):
+        assert "error" in cli(*args, status=2)
+    for broken in [
+        b"{",
+        b"null",
+        first.replace(b'"start": 1', b'"start": 0'),
+        first.replace(b'"chunk_count": 12', b'"chunk_count": 13'),
+    ]:
+        cache.write_bytes(broken)
+        assert "run index" in cli("search", "date", status=1)["error"]

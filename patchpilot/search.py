@@ -15,7 +15,14 @@ class Search:
         self.avg = sum(len(c.terms) for c in chunks) / max(1, len(chunks))
 
     def rank(self, query: str, k: int = 5) -> list[dict]:
-        if not query.strip() or len(query) > 4096 or not 1 <= k <= 5:
+        if (
+            not isinstance(query, str)
+            or not query.strip()
+            or "\x00" in query
+            or len(query) > 4096
+            or type(k) is not int
+            or not 1 <= k <= 5
+        ):
             raise ValueError("expected 1–4096 characters and k in 1–5")
         return self.candidates(query)[:k]
 

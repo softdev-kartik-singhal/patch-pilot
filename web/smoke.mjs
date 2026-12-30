@@ -17,13 +17,35 @@ try {
     );
     await p.locator(".hit").nth(1).click();
     await p.locator(".hot").first().waitFor();
+    const unavailable = (route) =>
+      route.fulfill({
+        status: 503,
+        json: { detail: "Storage unavailable. Retry shortly." },
+      });
+    await p.route("**/feedback", unavailable, { times: 1 });
+    await p.getByText("useful", { exact: true }).click();
+    await p.getByText("Could not save.", { exact: false }).waitFor();
     await p.getByText("useful", { exact: true }).click();
     await p.getByText("Review saved", { exact: false }).waitFor();
+    await p.route("**/reveal/**", unavailable, { times: 1 });
     await p.getByText("Reveal expected files").click();
+    await p.getByRole("alert").waitFor();
+    await p.getByText("Retry expected files").click();
     assert.equal(
       await p.locator(".answer p").first().innerText(),
       "duration.py",
     );
+    await p.getByLabel("Issue report").fill("  ");
+    assert(await p.getByText("Find files").isDisabled());
+    assert.equal(await p.locator(".answer").count(), 0);
+    await p.route("**/rank", unavailable, { times: 1 });
+    await p.getByLabel("Issue report").fill("date");
+    await p.getByText("Find files").click();
+    assert.match(await p.getByRole("alert").innerText(), /Storage unavailable/);
+    await p.route("**/source/**", unavailable, { times: 1 });
+    await p.getByText("Retry search").click();
+    await p.getByRole("button", { name: "Retry", exact: true }).click();
+    await p.locator(".hot").first().waitFor();
     await p.getByLabel("Issue report").fill("zxyunknown");
     await p.getByText("Find files").click();
     await p.getByText("No matching files", { exact: false }).waitFor();

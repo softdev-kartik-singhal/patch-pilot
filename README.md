@@ -57,3 +57,5 @@ If the web route returns 404, build the client before starting the server. If a 
 See [design](docs/design.md), [handoff](PROGRESS.md) and [interview practice](docs/interviews/session.md).
 
 For a full release check, follow [the replay instructions](study/README.md#verify-a-release-replay) and run `make verify-release`. This optional check requires the historical snapshots and ML environment.
+
+For parameter limits and HTTP error recovery see [input validation](docs/workspace.md#input-and-error-handling). The main CLI emits JSON errors on stderr. It exits with 2 for argument syntax errors or 1 for invalid values and runtime errors. Pass an explicit --root whenever using --revision, including HEAD. Run the index command again to replace an incompatible or damaged cache.

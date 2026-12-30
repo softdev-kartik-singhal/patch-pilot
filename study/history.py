@@ -1,6 +1,7 @@
 """Import authorized SWE-bench-style JSON arrays into a pre-fix inventory."""
 
 import json
+import argparse
 import re
 import subprocess
 import sys
@@ -15,7 +16,14 @@ def split(rows: list[dict], heldout: bool = False) -> tuple[list[dict], list[str
     groups: dict[str, dict[str, dict]] = defaultdict(dict)
     duplicates = []
     seen = set()
-    for row in rows:
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("expected a nonempty array of issues")
+    fields = ("repo", "instance_id", "base_commit", "problem_statement", "created_at")
+    for position, row in enumerate(rows, 1):
+        if not isinstance(row, dict) or any(
+            not isinstance(row.get(k), str) or not row[k].strip() for k in fields
+        ):
+            raise ValueError(f"missing or invalid required fields at row {position}")
         repo = row["repo"]
         key = row["instance_id"]
         if (
@@ -29,7 +37,10 @@ def split(rows: list[dict], heldout: bool = False) -> tuple[list[dict], list[str
         text = " ".join(row["problem_statement"].casefold().split())
         if not text or len(row["problem_statement"]) > 4096:
             raise ValueError("invalid report length")
-        date = datetime.fromisoformat(row["created_at"])
+        try:
+            date = datetime.fromisoformat(row["created_at"])
+        except ValueError as exc:
+            raise ValueError(f"invalid timestamp at row {position}") from exc
         if not date.tzinfo:
             raise ValueError("timezone required")
         item = {**row, "date": date.astimezone(timezone.utc).isoformat()}
@@ -85,6 +96,9 @@ def inventory(path: Path, root: Path, heldout: bool = False) -> dict:
         except (OSError, subprocess.CalledProcessError, ValueError):
             info.update(status="unresolved or unsupported snapshot")
         else:
+            patch = row.get("patch")
+            if not isinstance(patch, str) or not re.search(r"(?m)^diff --git ", patch):
+                raise ValueError(f"missing or invalid patch for {row['instance_id']}")
             info.update(
                 status="ready",
                 parse_failures=errors,
@@ -96,9 +110,13 @@ def inventory(path: Path, root: Path, heldout: bool = False) -> dict:
 
 
 if __name__ == "__main__":
-    print(
-        json.dumps(
-            inventory(Path(sys.argv[1]), Path(sys.argv[2]), "--heldout" in sys.argv),
-            indent=2,
-        )
-    )
+    parser = argparse.ArgumentParser()
+    parser.add_argument("export", type=Path)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--heldout", action="store_true")
+    args = parser.parse_args()
+    try:
+        print(json.dumps(inventory(args.export, args.root, args.heldout), indent=2))
+    except (ValueError, OSError, OverflowError, RecursionError) as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
+        sys.exit(1)

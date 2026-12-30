@@ -1,6 +1,8 @@
 """Single-process, same-origin review workspace for approved samples."""
 
 import json
+import logging
+import re
 import sqlite3
 import time
 from pathlib import Path
@@ -10,7 +12,9 @@ from typing import Literal
 from uuid import uuid4
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict, field_validator
+from fastapi import Query as Parameter
+from .validation import configure
 from evaluator.history import labels
 from study.fetch import ROOT
 from study.train import verified
@@ -20,8 +24,19 @@ from .search import Search
 from .hybrid import Cosine, combine
 
 
-class Build(BaseModel):
-    snapshot: str
+class Input(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    @field_validator("*", mode="after")
+    @classmethod
+    def valid_text(cls, value):
+        if isinstance(value, str) and (not value.strip() or "\x00" in value):
+            raise ValueError("empty or invalid text")
+        return value
+
+
+class Build(Input):
+    snapshot: str = Field(min_length=1, max_length=128)
 
 
 class Query(Build):
@@ -30,9 +45,9 @@ class Query(Build):
     method: Literal["fusion", "bm25"] = "fusion"
 
 
-class Review(BaseModel):
-    queryId: str
-    path: str
+class Review(Input):
+    queryId: str = Field(pattern=r"^[a-f0-9]{32}$")
+    path: str = Field(min_length=1, max_length=4096)
     opinion: Literal["useful", "irrelevant", "unsure"]
 
 
@@ -56,7 +71,14 @@ def catalog():
         )
     }
     if (ROOT / "export.json").is_file():
-        for row in verified(False):
+        try:
+            rows = verified(False)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            logging.getLogger(__name__).warning(
+                "Historical export unavailable. Verify history and restart."
+            )
+            return samples
+        for row in rows:
             key = row["instance_id"]
             samples[key] = dict(
                 id=key,
@@ -90,6 +112,7 @@ def load(key: str, sample: dict) -> Ready:
 
 def create(db: Path = Path(".patchpilot/reviews.sqlite")) -> FastAPI:
     app = FastAPI(title="PatchPilot")
+    configure(app)
     samples = catalog()
     ready: dict[str, Ready] = {}
     states: dict[str, str] = {}
@@ -146,8 +169,6 @@ def create(db: Path = Path(".patchpilot/reviews.sqlite")) -> FastAPI:
 
     @app.post("/rank")
     def rank(body: Query, request: Request, response: Response):
-        if not body.issue.strip():
-            raise HTTPException(422, "Empty report")
         item = get(body.snapshot)
         start = time.perf_counter_ns()
         lexical = item.search.candidates(body.issue)
@@ -158,7 +179,9 @@ def create(db: Path = Path(".patchpilot/reviews.sqlite")) -> FastAPI:
         )
         files = (fused if body.method == "fusion" else lexical)[: body.k]
         elapsed = time.perf_counter_ns() - start
-        owner = request.cookies.get("reviewer") or uuid4().hex
+        owner = request.cookies.get("reviewer", "")
+        if not re.fullmatch("[0-9a-f]{32}", owner):
+            owner = uuid4().hex
         response.set_cookie("reviewer", owner, httponly=True, samesite="strict")
         qid = uuid4().hex
         with sqlite3.connect(db) as conn:
@@ -185,7 +208,14 @@ def create(db: Path = Path(".patchpilot/reviews.sqlite")) -> FastAPI:
         )
 
     @app.get("/source/{key}")
-    def source(key: str, path: str):
+    def source(
+        key: str, request: Request, path: str = Parameter(min_length=1, max_length=4096)
+    ):
+        if (
+            list(request.query_params.multi_items()) != [("path", path)]
+            or not path.strip()
+        ):
+            raise HTTPException(422, "Specify one file path.")
         item = get(key)
         if path not in item.sources:
             raise HTTPException(404, "Unknown file")
@@ -196,15 +226,32 @@ def create(db: Path = Path(".patchpilot/reviews.sqlite")) -> FastAPI:
         item = get(key)
         if body.snapshot != key or samples[key]["issues"].get(issue) != body.issue:
             raise HTTPException(404, "Select an unchanged sample report")
-        if key == "trailbook":
+        try:
+            if key == "trailbook":
+                paths = json.loads(Path("evaluator/labels.json").read_text())[issue]
+                if (
+                    not isinstance(paths, list)
+                    or not paths
+                    or not all(isinstance(p, str) and p in item.sources for p in paths)
+                ):
+                    raise ValueError("invalid paths")
+                return dict(paths=paths)
+            record = next(r for r in verified(False) if r["instance_id"] == issue)
             return dict(
-                paths=json.loads(Path("evaluator/labels.json").read_text())[issue]
+                paths=labels(record["patch"], set(item.sources))["relevant"],
+                patch=record["patch"],
             )
-        record = next(r for r in verified(False) if r["instance_id"] == issue)
-        return dict(
-            paths=labels(record["patch"], set(item.sources))["relevant"],
-            patch=record["patch"],
-        )
+        except (
+            OSError,
+            ValueError,
+            TypeError,
+            KeyError,
+            StopIteration,
+            AttributeError,
+        ) as exc:
+            raise HTTPException(
+                503, "Fix data unavailable. Check the local sample files."
+            ) from exc
 
     @app.post("/feedback")
     def feedback(body: Review, request: Request):
@@ -213,7 +260,15 @@ def create(db: Path = Path(".patchpilot/reviews.sqlite")) -> FastAPI:
                 "SELECT paths FROM queries WHERE id=? AND owner=?",
                 (body.queryId, request.cookies.get("reviewer")),
             ).fetchone()
-            if not row or body.path not in json.loads(row[0]):
+            try:
+                paths = json.loads(row[0]) if row else []
+                if not isinstance(paths, list):
+                    raise ValueError
+            except (TypeError, ValueError) as exc:
+                raise HTTPException(
+                    503, "Stored results unavailable. Run the search again."
+                ) from exc
+            if body.path not in paths:
                 raise HTTPException(404, "Result unavailable")
             conn.execute(
                 "INSERT OR REPLACE INTO feedback VALUES(?,?,?)",
