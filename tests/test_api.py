@@ -33,3 +33,22 @@ def test_review(tmp_path):
     with sqlite3.connect(db) as conn:
         assert conn.execute("select opinion from feedback").fetchall() == [("unsure",)]
     assert body["issue"].encode() not in db.read_bytes()
+
+
+def test_snapshot_retry_and_invalid_reveal(tmp_path, monkeypatch):
+    from patchpilot import api
+
+    app = create(tmp_path / "local")
+    client = TestClient(app)
+    body = {"snapshot": "trailbook", "issue": "custom report"}
+
+    def failed_build(*args):
+        raise ValueError("cannot build")
+
+    with monkeypatch.context() as ctx:
+        ctx.setattr(api, "load", failed_build)
+        client.post("/snapshots", json=body)
+        assert client.get("/snapshots/trailbook").json()["status"] == "failed"
+    client.post("/snapshots", json=body)
+    assert client.post("/reveal/trailbook/T1", json=body).status_code == 404
+    assert client.post("/rank", json=body | {"method": "bm25"}).json()["files"] == []

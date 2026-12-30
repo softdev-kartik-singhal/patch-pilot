@@ -8,3 +8,39 @@ def test_path_ablation():
         ":4",
     ]
     assert without_paths("DateFormatter") == "DateFormatter"
+
+
+def test_release_data():
+    import json
+    from pathlib import Path
+    from evaluator.score import metrics
+    from study.benchmark import summarize
+
+    expected = {
+        r["instance_id"]: r
+        for r in json.loads(Path("evaluator/inventory.json").read_text())["cases"]
+    }
+    splits = []
+    for file in ("release", "codebert"):
+        data = json.loads(Path(f"docs/{file}.json").read_text())
+        assert not data["failures"]
+        assert data["encoder"].startswith(
+            "log-tf" if file == "release" else "codebert-"
+        )
+        rows = [r for r in data["rows"] if r["split"] == "test"]
+        assert summarize(rows) == data["test"]
+        ids = {r["issue"] for r in rows}
+        assert ids == expected.keys()
+        assert ids.isdisjoint(data["training"]["candidates"])
+        splits.append([(r["issue"], r["revision"]) for r in rows])
+        for row in rows:
+            case = expected[row["issue"]]
+            assert row["revision"] == case["base_commit"]
+            assert len(row["runs"]) == 2
+            for trial in row["runs"]:
+                for method in trial["methods"].values():
+                    paths = method["paths"]
+                    assert len(set(paths)) == len(paths) <= 5
+                    for name, value in metrics(paths, set(case["relevant"])).items():
+                        assert method[name] == value
+    assert splits[0] == splits[1]

@@ -15,3 +15,21 @@ No local blocker. Next, inspect an authorized historical export and validate its
 ## Continuation prompt
 
 Read AGENTS.md and PROGRESS.md. Implement phase 2 only. Start with three authorized resolved maintenance reports. Pin base_commit, use problem_statement alone, isolate patch labels, account for missing revisions, additions and renames, group duplicates before per-repository chronological splitting and document the date proxy. Freeze manifests, test leakage and update the handoff. Ask before large downloads or publication.
+
+## Release handoff · phases 2–6
+
+The historical adapter and subsequent milestones below supersede the earlier continuation prompt. All seven roadmap milestones are implemented. The local demo starts with `make serve` after setup. Open http://127.0.0.1:8017 and expect the synthetic two-file report. For the full study follow study/README.md. No published app, paid services or hosted accounts are required.
+
+| Phase | Changes and input trace | Observed checks |
+|---|---|---|
+| 2 | study/fetch.py, study/history.py and evaluator/history.py pin Git objects, normalize reports and extract pre-fix paths. Requests 2678 collapses into the earlier 2674. | 14 test snapshots fetched, 13 unique cases ready. Rename, added path, duplicate and unresolved revision tests pass. |
+| 3 | patchpilot/hybrid.py combines file ranks. patchpilot/encoder.py optionally encodes the same chunks with frozen PyTorch CodeBERT and FAISS. | Verified model checksum, ran the CPU model without fallback and separately exercised the missing-directory path. |
+| 4 | study/train.py and patchpilot/rerank.py fit only the training partition of the development export. Each report produces a candidate union with path, symbol and retrieval features. | 55 offline training candidates, five positives, 100% held-out candidate recall for both runs. Small samples keep this experimental. |
+| 5 | patchpilot/api.py and web/ connect FastAPI, SQLite and React. The T3 result opens the source at the index revision and an explicit review upserts one vote. | Chrome passed at 1340 and 390 px, including patch reveal and snapshot rollback. API tests cover session isolation, invalid paths, readiness, failed-build retry and hidden answers. |
+| 6 | study/benchmark.py compares identical held-out queries and path-stripped copies. Requests 2931 shows a ranking miss. | Both saved reports verified against evaluator labels. See docs/results.md for observed metrics, timing and limitations. |
+
+**Checks.** `make check` builds the frontend, formats in check mode, lints, checks 17 Python modules and runs 13 passing tests with none skipped. `make demo` retains the original synthetic metrics. `make smoke` uses local Chrome against the running server. API testing initially caught a missing route parameter. The fixed route and actual historical diff were exercised in Chrome. Older benchmark sources emit syntax warnings. No unresolved build blocker.
+
+**Commits.** The implementation history records milestone subjects under 1680ceb, 00416f6, aa646cc, 0a88d63, b75e1ea and 46f0992. The report files include the source revision used by each measurement. For the demo, resume bullets and deployment options see docs/portfolio.md. For phase drills see docs/interviews/release.md.
+
+**Optional follow-up prompt.** Read the release study and design a larger prospective evaluation using new authorized maintenance cases and larger candidate pools. Freeze the split before measuring. Keep these 13 cases out of training and make no external deployment.
