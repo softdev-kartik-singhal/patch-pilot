@@ -1,0 +1,6 @@
+{
+  "repository": "fixtures/trailbook",
+  "base_revision": "e8e808541d67c580e7269e9c9b169034590a0c4b",
+  "index_version": "bm25-v1",
+  "issue_ids": ["T1", "T2", "T3"]
+}

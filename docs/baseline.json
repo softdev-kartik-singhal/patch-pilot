@@ -1,0 +1,162 @@
+{
+  "manifest": {
+    "repository": "fixtures/trailbook",
+    "base_revision": "e8e808541d67c580e7269e9c9b169034590a0c4b",
+    "index_version": "bm25-v1",
+    "issue_ids": [
+      "T1",
+      "T2",
+      "T3"
+    ]
+  },
+  "parse_failures": [],
+  "chunk_count": 12,
+  "parser": "3.12.7",
+  "machine": [
+    "Darwin",
+    "arm64",
+    "arm",
+    "3.12.7"
+  ],
+  "inputs": "fixtures/issues.json",
+  "k": 5,
+  "k1": 1.2,
+  "b": 0.75,
+  "n": 3,
+  "rows": [
+    {
+      "issue_id": "T1",
+      "files": [
+        {
+          "rank": 1,
+          "path": "dates.py",
+          "lines": [
+            4,
+            8
+          ],
+          "symbol": "DateFormatter",
+          "evidence": [
+            "date",
+            "dateformatter",
+            "day",
+            "formatter",
+            "journal"
+          ],
+          "score": 9.391707
+        },
+        {
+          "rank": 2,
+          "path": "__init__.py",
+          "lines": [
+            1,
+            1
+          ],
+          "symbol": "<module>",
+          "evidence": [
+            "journal"
+          ],
+          "score": 2.198212
+        }
+      ],
+      "elapsed_ns": 193875,
+      "metrics": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "rr@5": 1.0
+      }
+    },
+    {
+      "issue_id": "T2",
+      "files": [
+        {
+          "rank": 1,
+          "path": "distance.py",
+          "lines": [
+            1,
+            3
+          ],
+          "symbol": "miles_to_kilometers",
+          "evidence": [
+            "distance",
+            "kilometers",
+            "miles",
+            "trail"
+          ],
+          "score": 11.20827
+        },
+        {
+          "rank": 2,
+          "path": "__init__.py",
+          "lines": [
+            1,
+            1
+          ],
+          "symbol": "<module>",
+          "evidence": [
+            "trail"
+          ],
+          "score": 2.198212
+        }
+      ],
+      "elapsed_ns": 19333,
+      "metrics": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "rr@5": 1.0
+      }
+    },
+    {
+      "issue_id": "T3",
+      "files": [
+        {
+          "rank": 1,
+          "path": "summary.py",
+          "lines": [
+            4,
+            7
+          ],
+          "symbol": "trip_summary",
+          "evidence": [
+            "elapsed",
+            "label",
+            "minutes",
+            "seconds",
+            "summary",
+            "time",
+            "trip",
+            "unit"
+          ],
+          "score": 14.53554
+        },
+        {
+          "rank": 2,
+          "path": "duration.py",
+          "lines": [
+            1,
+            3
+          ],
+          "symbol": "elapsed_minutes",
+          "evidence": [
+            "elapsed",
+            "minutes",
+            "round",
+            "seconds",
+            "time"
+          ],
+          "score": 9.712279
+        }
+      ],
+      "elapsed_ns": 27583,
+      "metrics": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "rr@5": 1.0
+      }
+    }
+  ],
+  "averages": {
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "rr@5": 1.0
+  }
+}
