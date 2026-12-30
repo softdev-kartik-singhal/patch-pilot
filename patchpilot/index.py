@@ -76,7 +76,13 @@ def parse(path: str, source: str) -> tuple[list[Chunk], bool]:
     return chunks, False
 
 
-def build(repository: str, base_revision: str) -> tuple[str, list[Chunk], list[str]]:
+def build(
+    repository: str,
+    base_revision: str,
+    *,
+    sources: dict[str, str] | None = None,
+    production: bool = False,
+) -> tuple[str, list[Chunk], list[str]]:
     root = Path(repository).resolve(strict=True)
 
     def git(*args: str) -> bytes:
@@ -108,6 +114,11 @@ def build(repository: str, base_revision: str) -> tuple[str, list[Chunk], list[s
             re.I,
         ):
             continue
+        if production and re.search(
+            r"(^|/)(tests?|docs?|examples?|packages|benchmarks|testing_data)/|(^|/)(test_.*|.*_test|conftest|setup)\.py$",
+            path,
+        ):
+            continue
         total += int(size)
         if int(size) > 200_000 or total > 4_000_000:
             raise ValueError("snapshot exceeds source size limit")
@@ -123,6 +134,8 @@ def build(repository: str, base_revision: str) -> tuple[str, list[Chunk], list[s
             re.I,
         ):
             continue
+        if sources is not None:
+            sources[path] = source
         items, failed = parse(path, source)
         chunks.extend(items)
         if failed:

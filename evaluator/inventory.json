@@ -1,0 +1,221 @@
+{
+  "duplicates": [
+    "psf__requests-2678"
+  ],
+  "cases": [
+    {
+      "repo": "pallets/flask",
+      "base_commit": "a541c2ac8b05c2b23e11bd8540088fce1abc2373",
+      "instance_id": "pallets__flask-4074",
+      "date": "2021-05-18T12:40:47+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 401,
+      "relevant": [
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/helpers.py",
+        "src/flask/wrappers.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "pallets/flask",
+      "base_commit": "06cf349bb8b69d9946c3a6a64d32eb552cc7c28b",
+      "instance_id": "pallets__flask-4160",
+      "date": "2021-06-19T12:01:43+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 402,
+      "relevant": [
+        "src/flask/json/__init__.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "pallets/flask",
+      "base_commit": "97298e06fe19298c3ff9d2e0ed9ba70bb3fda2c8",
+      "instance_id": "pallets__flask-4642",
+      "date": "2022-06-15T21:14:32+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 405,
+      "relevant": [
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/debughelpers.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "pallets/flask",
+      "base_commit": "fa1ee7066807c21256e90089731c548b313394d2",
+      "instance_id": "pallets__flask-4935",
+      "date": "2023-01-04T16:50:46+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 440,
+      "relevant": [
+        "src/flask/blueprints.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "pallets/flask",
+      "base_commit": "4c288bc97ea371817199908d0d9b12de9dae327e",
+      "instance_id": "pallets__flask-4992",
+      "date": "2023-02-22T14:00:17+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 408,
+      "relevant": [
+        "src/flask/config.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "pallets/flask",
+      "base_commit": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+      "instance_id": "pallets__flask-5014",
+      "date": "2023-03-04T18:36:21+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 408,
+      "relevant": [
+        "src/flask/blueprints.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "psf/requests",
+      "base_commit": "d2d576b6b1101e2871c82f63adf2c2b534c2dabc",
+      "instance_id": "psf__requests-2413",
+      "date": "2015-01-19T03:54:01+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 249,
+      "relevant": [
+        "requests/compat.py",
+        "requests/utils.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "psf/requests",
+      "base_commit": "0be38a0c37c59c4b66ce908731da15b401655113",
+      "instance_id": "psf__requests-2674",
+      "date": "2015-07-17T08:33:52+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 250,
+      "relevant": [
+        "requests/adapters.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "psf/requests",
+      "base_commit": "4e89ba707714e3b58a46c2ed9e220cff8b7f1e6a",
+      "instance_id": "psf__requests-2873",
+      "date": "2015-11-11T03:22:53+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 255,
+      "relevant": [
+        "requests/utils.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "psf/requests",
+      "base_commit": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+      "instance_id": "psf__requests-2931",
+      "date": "2015-12-16T14:57:00+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 255,
+      "relevant": [
+        "requests/models.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "psf/requests",
+      "base_commit": "36453b95b13079296776d11b09cab2567ea3e703",
+      "instance_id": "psf__requests-3362",
+      "date": "2016-06-24T13:31:31+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 261,
+      "relevant": [
+        "requests/utils.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "psf/requests",
+      "base_commit": "ca15d4808734c86801c8f3d80c9152c35a163dc3",
+      "instance_id": "psf__requests-3738",
+      "date": "2016-11-30T21:22:10+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 268,
+      "relevant": [
+        "requests/models.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    },
+    {
+      "repo": "psf/requests",
+      "base_commit": "a4c18cd733f97b5659a29589432d8a39e7a0de87",
+      "instance_id": "psf__requests-5087",
+      "date": "2019-05-14T09:18:13+00:00",
+      "split": "test",
+      "status": "ready",
+      "parse_failures": [],
+      "chunks": 292,
+      "relevant": [
+        "requests/models.py"
+      ],
+      "unavailable": [],
+      "added": [],
+      "renamed": []
+    }
+  ]
+}

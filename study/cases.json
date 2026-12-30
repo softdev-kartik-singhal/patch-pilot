@@ -1,0 +1,114 @@
+[
+  {
+    "instance_id": "psf__requests-2413",
+    "repo": "psf/requests",
+    "base_commit": "d2d576b6b1101e2871c82f63adf2c2b534c2dabc",
+    "created_at": "2015-01-19T03:54:01Z",
+    "problem_statement_sha256": "b1207fd90b094813e3f1082bf574a0c3f9a89af203e0596e306645d9c2609ff9",
+    "patch_sha256": "7d86c7766b6d7bef7261cfabc6a8d05d9264cc5a15540ada5c5b6d5178cb1205"
+  },
+  {
+    "instance_id": "psf__requests-2674",
+    "repo": "psf/requests",
+    "base_commit": "0be38a0c37c59c4b66ce908731da15b401655113",
+    "created_at": "2015-07-17T08:33:52Z",
+    "problem_statement_sha256": "37b3690328acc2c93db22c582335e6bc6332a1a08b329670676102073ee110f9",
+    "patch_sha256": "548962b377b03b6dc0095cc0336e26b7b9c52839e7be9383a50873ede44988c0"
+  },
+  {
+    "instance_id": "psf__requests-2678",
+    "repo": "psf/requests",
+    "base_commit": "276202f51ee9967969eafc1880c4785c80d63d3b",
+    "created_at": "2015-07-18T15:45:52Z",
+    "problem_statement_sha256": "37b3690328acc2c93db22c582335e6bc6332a1a08b329670676102073ee110f9",
+    "patch_sha256": "936c0d2178a5ea5446095c6654c304fa1824e730dfc7483bc992e8f657103e9c"
+  },
+  {
+    "instance_id": "psf__requests-2873",
+    "repo": "psf/requests",
+    "base_commit": "4e89ba707714e3b58a46c2ed9e220cff8b7f1e6a",
+    "created_at": "2015-11-11T03:22:53Z",
+    "problem_statement_sha256": "04ce877e8a9107f6602b2c2949e580274e2fd771bf03cb7387df44280ab1b0ad",
+    "patch_sha256": "f501d0ea4a96110d19bbc54e4625190bb8e60d196b7997a68c165de65f67655f"
+  },
+  {
+    "instance_id": "psf__requests-2931",
+    "repo": "psf/requests",
+    "base_commit": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+    "created_at": "2015-12-16T14:57:00Z",
+    "problem_statement_sha256": "c36c337f6c5d918e8d193684510213e2eaed8633e575b819757674cca0d980fd",
+    "patch_sha256": "5b5a77408b00928b0380cd6a40ccb53f0cf77b16f040e1743e313883aad104db"
+  },
+  {
+    "instance_id": "psf__requests-3362",
+    "repo": "psf/requests",
+    "base_commit": "36453b95b13079296776d11b09cab2567ea3e703",
+    "created_at": "2016-06-24T13:31:31Z",
+    "problem_statement_sha256": "c892f19e423f708b6b873b60423fee993d206cb4813a408e3031c8ea494e51d6",
+    "patch_sha256": "23e64f2da841d5d49874221e915a084e9bb1def2fcd6d6a24fd8e7dce71fba8d"
+  },
+  {
+    "instance_id": "psf__requests-3738",
+    "repo": "psf/requests",
+    "base_commit": "ca15d4808734c86801c8f3d80c9152c35a163dc3",
+    "created_at": "2016-11-30T21:22:10Z",
+    "problem_statement_sha256": "b4363e5925b500c25b049b46c37fad819fce0055581cecde343590901863725e",
+    "patch_sha256": "1b2eb5a0d23ed6133dbdfc56b77085bc9cd96c01acb72cbca6c3a6d5fabcace8"
+  },
+  {
+    "instance_id": "psf__requests-5087",
+    "repo": "psf/requests",
+    "base_commit": "a4c18cd733f97b5659a29589432d8a39e7a0de87",
+    "created_at": "2019-05-14T09:18:13Z",
+    "problem_statement_sha256": "caf12f1666f9ff0e93af6b75d7a2a9fdfcc098a21e4869d8bdca795a5a078559",
+    "patch_sha256": "7141ba699611d84daa0d55f68e4ff34f4ac671648df520ca7d88ed9bfa2902d2"
+  },
+  {
+    "instance_id": "pallets__flask-4074",
+    "repo": "pallets/flask",
+    "base_commit": "a541c2ac8b05c2b23e11bd8540088fce1abc2373",
+    "created_at": "2021-05-18T12:40:47Z",
+    "problem_statement_sha256": "a723b59483a15226c004aece6e151b2463d01c5f3f4e8e506bc48438ee4913fe",
+    "patch_sha256": "f0c7af037c3f9ab4f0d843f0dc564d2f36e5e7dd4d18c37f76bcca1657da8ad2"
+  },
+  {
+    "instance_id": "pallets__flask-4160",
+    "repo": "pallets/flask",
+    "base_commit": "06cf349bb8b69d9946c3a6a64d32eb552cc7c28b",
+    "created_at": "2021-06-19T12:01:43Z",
+    "problem_statement_sha256": "b3797936d0f0102961c5b82b82a1b7980687c2766f2100446922bf206fd12c22",
+    "patch_sha256": "b518ca1a4ffcf2266255d3e23e57b0720a53637d572e68c1d4431dda81fc1b3a"
+  },
+  {
+    "instance_id": "pallets__flask-4642",
+    "repo": "pallets/flask",
+    "base_commit": "97298e06fe19298c3ff9d2e0ed9ba70bb3fda2c8",
+    "created_at": "2022-06-15T21:14:32Z",
+    "problem_statement_sha256": "2d757339c88c799880498363fa709d991d7f80ed8fd94850fb9c5982b82a5bc6",
+    "patch_sha256": "591ac4027fe23bdc3cd5752c7476a08b5c333cf084b21c247db928265ba2c63d"
+  },
+  {
+    "instance_id": "pallets__flask-4935",
+    "repo": "pallets/flask",
+    "base_commit": "fa1ee7066807c21256e90089731c548b313394d2",
+    "created_at": "2023-01-04T16:50:46Z",
+    "problem_statement_sha256": "bf2ff7cbdfcd9c124071aae04e118cc436f7c4ff9317bea75232dddd87d6c7f6",
+    "patch_sha256": "4fb3172b31e47b7f9598d0de988cfa4d6a2548af4bcfbbbbe59ebfd29bcdad99"
+  },
+  {
+    "instance_id": "pallets__flask-4992",
+    "repo": "pallets/flask",
+    "base_commit": "4c288bc97ea371817199908d0d9b12de9dae327e",
+    "created_at": "2023-02-22T14:00:17Z",
+    "problem_statement_sha256": "54baa9ef6e844bb0fc6f9c072305b9cdd4563c994910c2aea28b21b351c3c17c",
+    "patch_sha256": "db912cc1331807c9b0715766eb45a5fac8c4036a99dd54c9ce998b675d0d8697"
+  },
+  {
+    "instance_id": "pallets__flask-5014",
+    "repo": "pallets/flask",
+    "base_commit": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+    "created_at": "2023-03-04T18:36:21Z",
+    "problem_statement_sha256": "f77d8eab7dd608172aa78b3b50dfa7e0e9b3a6a1c52d14a1cb02417eb5a0ab00",
+    "patch_sha256": "087d51d66413bfa35111ac0eca31f1db1636572702cfd967c428049b453f451d"
+  }
+]
