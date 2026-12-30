@@ -17,6 +17,9 @@ class Search:
     def rank(self, query: str, k: int = 5) -> list[dict]:
         if not query.strip() or len(query) > 4096 or not 1 <= k <= 5:
             raise ValueError("expected 1–4096 characters and k in 1–5")
+        return self.candidates(query)[:k]
+
+    def candidates(self, query: str) -> list[dict]:
         scores: dict[int, float] = defaultdict(float)
         evidence: dict[int, list[str]] = defaultdict(list)
         for term in sorted(set(tokenize(query)) - STOP):
@@ -41,4 +44,4 @@ class Search:
                     evidence=evidence[i],
                     score=round(scores[i], 6),
                 )
-        return list(files.values())[:k]
+        return list(files.values())[:50]
