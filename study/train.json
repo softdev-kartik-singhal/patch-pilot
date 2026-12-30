@@ -1,0 +1,58 @@
+[
+  {
+    "instance_id": "marshmallow-code__marshmallow-1164",
+    "repo": "marshmallow-code/marshmallow",
+    "base_commit": "1e26d14facab213df5009300b997481aa43df80a",
+    "created_at": "2019-03-01T17:03:05Z",
+    "problem_statement_sha256": "decb3285a1db068ad1b2b2823a4692379d3caeca39587294f4384b410c8a801d",
+    "patch_sha256": "b99f306453be207d914f9a10d1b6592acd1c414c2124eda20116763f939f0721"
+  },
+  {
+    "instance_id": "marshmallow-code__marshmallow-1229",
+    "repo": "marshmallow-code/marshmallow",
+    "base_commit": "456bacbbead4fa30a1a82892c9446ac9efb8055b",
+    "created_at": "2019-06-04T07:29:21Z",
+    "problem_statement_sha256": "eb51987ca999c2358d51f5918f2a00a6b4cd3ca3f453f91ecf60c6f879e6a6b2",
+    "patch_sha256": "09fae00163e1d3e122c0512f2c3f75a801fa0b9a5faa91bc4aa8f72de33bcef1"
+  },
+  {
+    "instance_id": "marshmallow-code__marshmallow-1252",
+    "repo": "marshmallow-code/marshmallow",
+    "base_commit": "b063a103ae5222a5953cd7453a1eb0d161dc5b52",
+    "created_at": "2019-06-17T13:44:50Z",
+    "problem_statement_sha256": "1824d5fc10377672959f123d0800bd3175659b40db8c7bd111bb49e44ab97fa2",
+    "patch_sha256": "d892dc9d1ba24049de6b3a4f6bde599c0fab3535f87812d15c48d7cba53b3580"
+  },
+  {
+    "instance_id": "marshmallow-code__marshmallow-1343",
+    "repo": "marshmallow-code/marshmallow",
+    "base_commit": "2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0",
+    "created_at": "2019-08-13T04:36:01Z",
+    "problem_statement_sha256": "80804e297cb80ecd785d28f627d865e6326170be2c8a42d4ec95f6dfe9712190",
+    "patch_sha256": "fb93d3650801b4da32dce01c6f7cc72194236aa7445189dd5edfb9d5081d3ecf"
+  },
+  {
+    "instance_id": "marshmallow-code__marshmallow-1359",
+    "repo": "marshmallow-code/marshmallow",
+    "base_commit": "b40a0f4e33823e6d0f341f7e8684e359a99060d1",
+    "created_at": "2019-08-21T15:45:13Z",
+    "problem_statement_sha256": "e4caac19c9afeacc3d0660b41106012bca605a2f90ebb4756e7cc3be9b15b062",
+    "patch_sha256": "52c912ac74251dff9c92792f2ab2835f2ddfa9952062aa8eb4d2bf3b236167ee"
+  },
+  {
+    "instance_id": "marshmallow-code__marshmallow-1810",
+    "repo": "marshmallow-code/marshmallow",
+    "base_commit": "23d0551569d748460c504af85996451edd685371",
+    "created_at": "2021-05-10T18:53:41Z",
+    "problem_statement_sha256": "f90b258ec412384d7762dc2002d448b0efc673848cd750eb5410b541e913de3b",
+    "patch_sha256": "44162d78fcf385e1e3019ae4cc35de2dc096743327c8f7f3b79892cf2f5f4962"
+  },
+  {
+    "instance_id": "marshmallow-code__marshmallow-2123",
+    "repo": "marshmallow-code/marshmallow",
+    "base_commit": "5a10e83c557d2ee97799c2b85bec49fc90381656",
+    "created_at": "2023-04-26T19:13:12Z",
+    "problem_statement_sha256": "313147f539b1071965688077a5a8193f803593631b865e30d57fea63deab5398",
+    "patch_sha256": "39795e114e0eaa268fd955f02bcaa1d38aec62da0bcc65927a4f640017118eb5"
+  }
+]
