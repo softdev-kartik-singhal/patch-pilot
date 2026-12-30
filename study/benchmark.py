@@ -114,10 +114,38 @@ def summarize(rows):
     return out
 
 
+def verify_replay(actual: dict, expected: dict) -> None:
+    """Compare deterministic fields only. Resource timings vary per run."""
+    if actual["failures"]:
+        raise ValueError("benchmark cases failed")
+    for key in ("encoder", "encoder_fallback", "sklearn"):
+        if actual[key] != expected[key]:
+            raise ValueError(f"unexpected {key}")
+
+    def stable(value):
+        if isinstance(value, dict):
+            return {k: stable(v) for k, v in value.items() if not k.endswith("_ns")}
+        if isinstance(value, list):
+            return [stable(v) for v in value]
+        return value
+
+    if len(actual["rows"]) != len(expected["rows"]):
+        raise ValueError("case count changed")
+    for row, reference in zip(actual["rows"], expected["rows"]):
+        if stable(row) != stable(reference):
+            raise ValueError(f"benchmark mismatch for {reference['issue']}")
+    for split in ("validation", "test"):
+        if stable(actual[split]) != stable(expected[split]):
+            raise ValueError(f"unexpected {split} metrics")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--encoder", type=Path)
     parser.add_argument("--sklearn", action="store_true")
+    parser.add_argument(
+        "--verify", type=Path, help="Compare rankings and scores against a saved report"
+    )
     args = parser.parse_args()
     start = clock()
     encoder = None
@@ -165,6 +193,9 @@ def main():
         rows=rows,
     )
     del output["machine"]["node"]
+    if args.verify:
+        verify_replay(output, json.loads(args.verify.read_bytes()))
+        print(f"Verified {len(rows)} cases against {args.verify}", file=sys.stderr)
     print(json.dumps(output, indent=2))
     if failures:
         raise SystemExit(1)

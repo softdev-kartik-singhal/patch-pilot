@@ -28,8 +28,12 @@ The historical adapter and subsequent milestones below supersede the earlier con
 | 5 | patchpilot/api.py and web/ connect FastAPI, SQLite and React. The T3 result opens the source at the index revision and an explicit review upserts one vote. | Chrome passed at 1340 and 390 px, including patch reveal and snapshot rollback. API tests cover session isolation, invalid paths, readiness, failed-build retry and hidden answers. |
 | 6 | study/benchmark.py compares identical held-out queries and path-stripped copies. Requests 2931 shows a ranking miss. | Both saved reports verified against evaluator labels. See docs/results.md for observed metrics, timing and limitations. |
 
-**Checks.** `make check` builds the frontend, formats in check mode, lints, checks 17 Python modules and runs 13 passing tests with none skipped. `make demo` retains the original synthetic metrics. `make smoke` uses local Chrome against the running server. API testing initially caught a missing route parameter. The fixed route and actual historical diff were exercised in Chrome. Older benchmark sources emit syntax warnings. No unresolved build blocker.
+**Checks.** `make check` builds the frontend, formats in check mode, lints, checks 17 Python modules and runs 14 passing tests with none skipped. `make demo` retains the original synthetic metrics. `make smoke` uses local Chrome against the running server. API testing initially caught a missing route parameter. The fixed route and actual historical diff were exercised in Chrome. Older benchmark sources emit syntax warnings. No unresolved build blocker.
 
 **Commits.** The implementation history records milestone subjects under 1680ceb, 00416f6, aa646cc, 0a88d63, b75e1ea and 46f0992. The report files include the source revision used by each measurement. For the demo, resume bullets and deployment options see docs/portfolio.md. For phase drills see docs/interviews/release.md.
 
 **Optional follow-up prompt.** Read the release study and design a larger prospective evaluation using new authorized maintenance cases and larger candidate pools. Freeze the split before measuring. Keep these 13 cases out of training and make no external deployment.
+
+## Final validation
+
+Added `make verify-release` to replay both studies and check ranked paths and metrics against the release artifacts. Both runs matched on all 15 validation and test cases, including their path-removed variants. The dense replay used the pinned local model and existing cached source vectors. The regression test rejects reordered files and accidental fallback. The original study artifacts are unchanged.

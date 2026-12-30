@@ -34,3 +34,8 @@ dense:
 
 smoke:
 	npm run smoke --prefix web
+
+.PHONY: verify-release
+verify-release:
+	$(PY) -m study.benchmark --encoder .patchpilot/missing --verify docs/release.json > .patchpilot/replay-offline.json
+	OMP_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false $(PY) -m study.benchmark --encoder .patchpilot/codebert --sklearn --verify docs/codebert.json > .patchpilot/replay-dense.json

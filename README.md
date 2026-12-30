@@ -55,3 +55,5 @@ Use approved, non-sensitive UTF-8 Python sources only. Common dependency, genera
 If the web route returns 404, build the client before starting the server. If a snapshot fails, verify the pinned commits are present and the export matches the frozen manifest. To reset disposable historical data, stop the server, rename .patchpilot/history to an unused backup name, and rerun the fetch command. Preserve reviews.sqlite and avoid committing local caches.
 
 See [design](docs/design.md), [handoff](PROGRESS.md) and [interview practice](docs/interviews/session.md).
+
+For a full release check, follow [the replay instructions](study/README.md#verify-a-release-replay) and run `make verify-release`. This optional check requires the historical snapshots and ML environment.

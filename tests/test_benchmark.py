@@ -44,3 +44,22 @@ def test_release_data():
                     for name, value in metrics(paths, set(case["relevant"])).items():
                         assert method[name] == value
     assert splits[0] == splits[1]
+
+
+def test_replay_rejects_rank_changes_and_fallback():
+    from study.benchmark import verify_replay
+    from pathlib import Path
+    from copy import deepcopy
+    import json
+    import pytest
+
+    expected = json.loads(Path("docs/codebert.json").read_text())
+    actual = deepcopy(expected)
+    first = actual["rows"][0]["runs"][0]["methods"]["vector"]
+    first["elapsed_ns"] += 100
+    verify_replay(actual, expected)
+    first["paths"].reverse()
+    with pytest.raises(ValueError, match="benchmark mismatch"):
+        verify_replay(actual, expected)
+    with pytest.raises(ValueError, match="fallback"):
+        verify_replay(expected | {"encoder_fallback": "FileNotFoundError"}, expected)
